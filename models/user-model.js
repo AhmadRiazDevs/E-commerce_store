@@ -1,7 +1,5 @@
 
- const mongoose = reqiure('mongoose');
-
- mongoose.connect("mongodb://127.0.0.1:27017/E-commerce-store")
+ const mongoose = reqiure('mongoose')
 
  const userSchema = mongoose.schema({
     fullname: String,
@@ -12,6 +10,6 @@
     order: [],
     contact: Number,
     picture: String
-})
+});
 
 module.exports = mongoose.model("user", userSchema)

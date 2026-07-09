@@ -1,15 +1,16 @@
+const mongoose = reqiure('mongoose');
 
- const mongoose = reqiure('mongoose');
+const productSchema = mongoose.schema({
+    image: String,
+    name: String,
+    price: String,
+    discount: {
+        type: Number,
+        default: 0
+    },
+    bgcolor: String,
+    panelcolor: String,
+    textcolor: String
+});
 
- const userSchema = mongoose.schema({
-    fullname: String,
-    email: String,
-    password: String,
-    cart: [],
-    isAdmin: Boolean,
-    order: [],
-    contact: Number,
-    picture: String
-})
-
-module.exports = mongoose.model("user", userSchema)
+module.exports = mongoose.model("product", productSchema)

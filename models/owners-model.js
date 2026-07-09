@@ -1,0 +1,16 @@
+ const mongoose = reqiure('mongoose')
+
+
+ const ownerSchema = mongoose.schema({
+    fullname: {
+        type: String,
+        minLen: 3,
+    },
+    email: String,
+    password: String,
+    products: [],
+    picture: String,
+    gstin: String
+});
+
+module.exports = mongoose.model("onwer", ownerSchema )
