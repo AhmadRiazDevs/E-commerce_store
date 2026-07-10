@@ -1,16 +1,17 @@
 const mongoose = require('mongoose');
+const config = require('config');
+
+const dbgr = require("debug")("development:mongoose");
+
 // E-commerce-store
-//  mongoose
-// .connect("mongodb://127.0.0.1:27017/E-commerce-store")
-// .then(function(){
-//     console.log("connected");
-// })
-// .catch(function(err){
-//     console.log(err);
-    
-// });
-mongoose.connect("mongodb://127.0.0.1:27017/E-commerce-store")
-  .then(() => console.log('Connected to MongoDB successfully!'))
-  .catch(err => console.error('Could not connect to MongoDB', err));
+
+mongoose
+  .connect(`${config.get("MONGODB_URI")}/E-commerce-store`)
+  .then(function() {
+    dbgr("Connected to MongoDB successfully!")
+  })
+  .catch(function(err) {
+    dbgr("Could not connect to MongoDB", err)
+  });
 
 module.exports = mongoose.connection;

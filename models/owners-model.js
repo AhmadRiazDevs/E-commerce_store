@@ -1,7 +1,8 @@
- const mongoose = reqiure('mongoose')
+ //owners-model.js
+ const mongoose = require('mongoose');
 
 
- const ownerSchema = mongoose.schema({
+ const ownerSchema = mongoose.Schema({
     fullname: {
         type: String,
         minLen: 3,
