@@ -2,6 +2,8 @@
 const express = require("express");
 const router = express.Router();
 const ownerModel = require("../models/owners-model");
+const productModel = require("../models/product-model");
+const bcrypt = require("bcrypt");
 
 // Yaad rakhein: Ye route sirf tabhi chalega agar terminal mein NODE_ENV="development" set ho!
 if (process.env.NODE_ENV === "development") {
@@ -15,10 +17,13 @@ if (process.env.NODE_ENV === "development") {
 
             let { fullname, email, password } = req.body;
             
+            const salt = await bcrypt.genSalt(10);
+            const hash = await bcrypt.hash(password, salt);
+
             let createdOwner = await ownerModel.create({
                 fullname,
                 email,
-                password,
+                password: hash,
             });
 
             res.status(201).send(createdOwner);
@@ -27,6 +32,17 @@ if (process.env.NODE_ENV === "development") {
         }
     });
 }
+
+router.get("/admin", async function (req, res) {
+    let products = await productModel.find();
+    let success = req.flash("success");
+    res.render("admin", {products, success});
+});
+
+router.get("/createproducts", function (req, res) {
+    let success = req.flash("success");
+    res.render("createproducts", {success});
+});
 
 router.get("/", function (req, res) {
     res.send("hey, from Owner.");

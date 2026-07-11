@@ -1,7 +1,7 @@
 
- const mongoose = reqiure('mongoose')
+ const mongoose = require('mongoose');
 
- const userSchema = mongoose.schema({
+ const userSchema = mongoose.Schema({
     fullname: String,
     email: String,
     password: String,

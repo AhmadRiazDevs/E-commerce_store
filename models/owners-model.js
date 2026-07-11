@@ -14,4 +14,4 @@
     gstin: String
 });
 
-module.exports = mongoose.model("onwer", ownerSchema )
+module.exports = mongoose.model("owner", ownerSchema )

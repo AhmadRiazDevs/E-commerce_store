@@ -1,7 +1,7 @@
-const mongoose = reqiure('mongoose');
+const mongoose = require('mongoose');
 
-const productSchema = mongoose.schema({
-    image: String,
+const productSchema = mongoose.Schema({
+    image: Buffer,
     name: String,
     price: String,
     discount: {
