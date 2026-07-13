@@ -1,10 +1,11 @@
+//productRouter.js
 const express = require("express");
-const router = express.Router();
+const router = express.Router(); 
 const upload = require("../config/multer-config");
 const productModel = require("../models/product-model");
 
-router.get ("/", function(req , res){
-    res.send("hey, Products will display here!!");
+router.get("/", function (req, res) {
+    res.redirect("/shop");
 });
 
 router.post("/create", upload.single("image"), async function(req, res){
@@ -19,6 +20,7 @@ router.post("/create", upload.single("image"), async function(req, res){
             panelcolor,
             textcolor
         });
+        //res.send(product);
         req.flash("success", "Product created successfully!");
         res.redirect("/owners/admin");
     }

@@ -1,15 +1,20 @@
 
- const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
- const userSchema = mongoose.Schema({
+const userSchema = mongoose.Schema({
     fullname: String,
     email: String,
     password: String,
-    cart: [],
+    cart: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "product",
+        },
+    ],
     isAdmin: Boolean,
     order: [],
     contact: Number,
-    picture: String
+    picture: String,
 });
 
-module.exports = mongoose.model("user", userSchema)
+module.exports = mongoose.model("user", userSchema);

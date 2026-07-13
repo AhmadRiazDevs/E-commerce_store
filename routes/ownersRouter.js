@@ -33,19 +33,10 @@ if (process.env.NODE_ENV === "development") {
     });
 }
 
-router.get("/admin", async function (req, res) {
-    let products = await productModel.find();
+router.get("/admin", function (req, res) {
     let success = req.flash("success");
-    res.render("admin", {products, success});
+    res.render("createproducts", { success: success[0] || "", loggedin: true });
 });
 
-router.get("/createproducts", function (req, res) {
-    let success = req.flash("success");
-    res.render("createproducts", {success});
-});
-
-router.get("/", function (req, res) {
-    res.send("hey, from Owner.");
-});
 
 module.exports = router;
