@@ -1,32 +1,17 @@
-//productRouter.js
 const express = require("express");
-const router = express.Router(); 
+const router = express.Router();
 const upload = require("../config/multer-config");
-const productModel = require("../models/product-model");
+const isLoggedin = require("../middlewares/isLoggedIn");
+const isAdmin = require("../middlewares/isAdmin");
+const productController = require("../controllers/productController");
 
 router.get("/", function (req, res) {
     res.redirect("/shop");
 });
 
-router.post("/create", upload.single("image"), async function(req, res){
-    try{
-        let {name, price, discount, bgcolor, panelcolor, textcolor} = req.body;
-        let product = await productModel.create({
-            image: req.file.buffer,
-            name,
-            price,
-            discount,
-            bgcolor,
-            panelcolor,
-            textcolor
-        });
-        //res.send(product);
-        req.flash("success", "Product created successfully!");
-        res.redirect("/owners/admin");
-    }
-    catch(err){
-        res.send(err.message);
-    }
-});
+router.post("/create", isLoggedin, isAdmin, upload.single("image"), productController.createProduct);
+router.get("/edit/:id", isLoggedin, isAdmin, productController.editProductPage);
+router.post("/edit/:id", isLoggedin, isAdmin, upload.single("image"), productController.updateProduct);
+router.post("/delete/:id", isLoggedin, isAdmin, productController.deleteProduct);
 
 module.exports = router;

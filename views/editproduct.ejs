@@ -1,0 +1,61 @@
+<%- include('./partials/header') %>
+
+<main class="admin-page">
+    <section class="admin-form-card">
+        <h2>Edit Product</h2>
+        <form autocomplete="off" action="/products/edit/<%= product._id %>" method="post" enctype="multipart/form-data">
+            <div class="form-row">
+                <label class="form-group">
+                    <span>Product Name</span>
+                    <input name="name" type="text" value="<%= product.name %>" required />
+                </label>
+                <label class="form-group">
+                    <span>Category</span>
+                    <input name="category" type="text" value="<%= product.category %>" />
+                </label>
+                <label class="form-group">
+                    <span>Price</span>
+                    <input name="price" type="number" step="0.01" value="<%= product.price %>" required />
+                </label>
+                <label class="form-group">
+                    <span>Discount (%)</span>
+                    <input name="discount" type="number" min="0" max="100" value="<%= product.discount %>" />
+                </label>
+            </div>
+
+            <div class="form-row">
+                <label class="form-group">
+                    <span>Stock</span>
+                    <input name="stock" type="number" min="0" value="<%= product.stock %>" />
+                </label>
+                <label class="form-group">
+                    <span>Sizes (comma-separated)</span>
+                    <input name="size" type="text" value="<%= product.size ? product.size.join(', ') : '' %>" />
+                </label>
+                <label class="form-group">
+                    <span>Product Image</span>
+                    <input name="image" type="file" />
+                </label>
+            </div>
+
+            <div class="form-row">
+                <label class="form-group">
+                    <span>Background Color</span>
+                    <input class="color-picker" name="bgcolor" type="color" value="<%= product.bgcolor || '#eef2ff' %>" />
+                </label>
+                <label class="form-group">
+                    <span>Panel Color</span>
+                    <input class="color-picker" name="panelcolor" type="color" value="<%= product.panelcolor || '#ffffff' %>" />
+                </label>
+                <label class="form-group">
+                    <span>Text Color</span>
+                    <input class="color-picker" name="textcolor" type="color" value="<%= product.textcolor || '#111827' %>" />
+                </label>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+        </form>
+    </section>
+</main>
+
+<%- include('./partials/footer') %>

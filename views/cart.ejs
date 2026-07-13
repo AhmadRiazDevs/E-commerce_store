@@ -6,7 +6,12 @@
     <% } %>
 
     <section class="cart-card">
-        <h2>My Cart</h2>
+        <div class="cart-header">
+            <h2>My Cart</h2>
+            <form action="/cart/clear" method="post">
+                <button type="submit" class="btn btn-secondary">Clear Cart</button>
+            </form>
+        </div>
 
         <% if (cartItems.length === 0) { %>
             <div class="empty-state">
@@ -16,10 +21,23 @@
             <div class="cart-list">
                 <% cartItems.forEach(function(item) { %>
                     <article class="cart-item">
-                        <div class="cart-color" style="background-color: <%= item.bgcolor || '#eef2ff' %>"></div>
+                        <div class="cart-media" style="background-color:<%= item.product.bgcolor || '#eef2ff' %>">
+                            <img src="data:image/jpeg;base64,<%= item.product.image.toString('base64') %>" alt="<%= item.product.name %>" />
+                        </div>
                         <div class="cart-details">
-                            <h3><%= item.name %></h3>
-                            <p>Price: ₹ <%= item.price %> • Discount: <%= item.discount %>%</p>
+                            <h3><%= item.product.name %></h3>
+                            <p><%= item.product.category %></p>
+                            <p>Qty: <%= item.quantity %></p>
+                            <p>Price: ₹ <%= item.product.price %></p>
+                            <p>Discount: <%= item.product.discount %>%</p>
+                            <p>Final: ₹ <%= Math.round(item.product.price * (1 - item.product.discount / 100)) %></p>
+                            <form action="/cart/quantity/<%= item.product._id %>" method="post" class="quantity-form">
+                                <button name="action" value="decrease" class="btn btn-mini">-</button>
+                                <button name="action" value="increase" class="btn btn-mini">+</button>
+                            </form>
+                            <form action="/cart/remove/<%= item.product._id %>" method="post">
+                                <button type="submit" class="btn btn-secondary">Remove</button>
+                            </form>
                         </div>
                     </article>
                 <% }) %>
@@ -29,6 +47,10 @@
                 <span>Total</span>
                 <strong>₹ <%= total %></strong>
             </div>
+
+            <form action="/cart/checkout" method="post">
+                <button type="submit" class="btn btn-primary">Checkout</button>
+            </form>
         <% } %>
     </section>
 </main>

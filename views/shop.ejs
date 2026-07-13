@@ -23,12 +23,14 @@
             <h4>Quick Links</h4>
             <a href="/shop">All Products</a>
             <a href="/cart">View Cart</a>
+            <a href="/profile">Profile</a>
         </div>
     </aside>
 
-    <section class="shop-products">
+    <section class="shop-section">
+        <h2>New Arrivals</h2>
         <div class="product-grid">
-            <% products.forEach(function(product){ %>
+            <% newArrivals.forEach(function(product){ %>
                 <article class="product-card">
                     <div class="product-media" style="background-color:<%= product.bgcolor || '#eef2ff' %>">
                         <img src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>" />
@@ -36,11 +38,64 @@
                     <div class="product-panel" style="background-color:<%= product.panelcolor || '#ffffff' %>; color:<%= product.textcolor || '#111827' %>">
                         <div>
                             <h3><%= product.name %></h3>
-                            <p>₹ <%= product.price %></p>
+                            <p><%= product.category %></p>
+                            <p class="price-line"><span class="price-original">₹ <%= product.price %></span> ₹ <%= Math.round(product.price * (1 - product.discount / 100)) %></p>
                         </div>
-                        <a class="cart-button" href="/addtocart/<%= product._id %>">
-                            <i class="ri-add-line"></i>
-                        </a>
+                        <form action="/cart/add/<%= product._id %>" method="post">
+                            <button type="submit" class="cart-button">
+                                <i class="ri-add-line"></i>
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    </section>
+
+    <section class="shop-section">
+        <h2>Hot Selling Products</h2>
+        <div class="product-grid">
+            <% hotSelling.forEach(function(product){ %>
+                <article class="product-card">
+                    <div class="product-media" style="background-color:<%= product.bgcolor || '#eef2ff' %>">
+                        <img src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>" />
+                    </div>
+                    <div class="product-panel" style="background-color:<%= product.panelcolor || '#ffffff' %>; color:<%= product.textcolor || '#111827' %>">
+                        <div>
+                            <h3><%= product.name %></h3>
+                            <p><%= product.category %></p>
+                            <p class="price-line"><span class="price-original">₹ <%= product.price %></span> ₹ <%= Math.round(product.price * (1 - product.discount / 100)) %></p>
+                        </div>
+                        <form action="/cart/add/<%= product._id %>" method="post">
+                            <button type="submit" class="cart-button">
+                                <i class="ri-add-line"></i>
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    </section>
+
+    <section class="shop-section">
+        <h2>Special Sale</h2>
+        <div class="product-grid">
+            <% specialSale.forEach(function(product){ %>
+                <article class="product-card">
+                    <div class="product-media" style="background-color:<%= product.bgcolor || '#eef2ff' %>">
+                        <img src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>" />
+                    </div>
+                    <div class="product-panel" style="background-color:<%= product.panelcolor || '#ffffff' %>; color:<%= product.textcolor || '#111827' %>">
+                        <div>
+                            <h3><%= product.name %></h3>
+                            <p><%= product.category %></p>
+                            <p class="price-line"><span class="price-original">₹ <%= product.price %></span> ₹ <%= Math.round(product.price * (1 - product.discount / 100)) %></p>
+                        </div>
+                        <form action="/cart/add/<%= product._id %>" method="post">
+                            <button type="submit" class="cart-button">
+                                <i class="ri-add-line"></i>
+                            </button>
+                        </form>
                     </div>
                 </article>
             <% }) %>

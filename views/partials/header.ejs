@@ -19,7 +19,11 @@
             <a href="/">Home</a>
             <% if (loggedin) { %>
                 <a href="/shop">Shop</a>
+                <a href="/profile">Profile</a>
                 <a href="/cart">Cart</a>
+                <% if (user && user.isAdmin) { %>
+                    <a href="/owners/admin">Admin</a>
+                <% } %>
                 <a class="logout-link" href="/users/logout">Logout</a>
             <% } %>
         </div>

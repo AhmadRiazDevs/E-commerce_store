@@ -1,0 +1,37 @@
+<%- include('./partials/header') %>
+
+<main class="profile-page">
+    <section class="profile-card">
+        <h2>My Profile</h2>
+        <div class="profile-row">
+            <span>Full Name</span>
+            <strong><%= user.fullname %></strong>
+        </div>
+        <div class="profile-row">
+            <span>Email</span>
+            <strong><%= user.email %></strong>
+        </div>
+        <div class="profile-row">
+            <span>Membership</span>
+            <strong><%= user.isAdmin ? 'Admin' : 'Customer' %></strong>
+        </div>
+        <div class="profile-row">
+            <span>Joined</span>
+            <strong><%= user.createdAt ? user.createdAt.toDateString() : 'N/A' %></strong>
+        </div>
+        <div class="profile-row loyalty-row">
+            <span>Discount Progress</span>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: <%= user.discountProgress || 0 %>%"></div>
+            </div>
+            <strong><%= user.discountProgress || 0 %>%</strong>
+        </div>
+        <% if (user.rewardAvailable) { %>
+            <div class="reward-banner">
+                <strong>Reward ready!</strong> You can claim a special discount on your next purchase.
+            </div>
+        <% } %>
+    </section>
+</main>
+
+<%- include('./partials/footer') %>

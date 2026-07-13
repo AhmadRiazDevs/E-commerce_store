@@ -13,6 +13,8 @@ require("dotenv").config();
 const ownersRouter = require("./routes/ownersRouter");
 const usersRouter = require("./routes/usersRouter");
 const productsRouter = require("./routes/productsRouter");
+const cartRouter = require("./routes/cartRouter");
+const profileRouter = require("./routes/profileRouter");
 const indexRouter = require("./routes/index");
 
 
@@ -32,10 +34,12 @@ app.use(flash());
 app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "ejs");
 
-app.use('/' , indexRouter);
-app.use('/owners' , ownersRouter);
-app.use('/users' , usersRouter);
-app.use('/products' , productsRouter);
+app.use('/', indexRouter);
+app.use('/', cartRouter);
+app.use('/', profileRouter);
+app.use('/owners', ownersRouter);
+app.use('/users', usersRouter);
+app.use('/products', productsRouter);
 
 
 app.listen(3000);
